@@ -261,3 +261,111 @@ Examples included:
 This helped identify situations where contextual understanding remains challenging.
 
 ---
+# Technologies Used
+
+| Category | Tools |
+|------------|--------|
+| Programming Language | Python |
+| Data Processing | Pandas, NumPy, PyArrow |
+| Deep Learning | PyTorch |
+| NLP | Hugging Face Transformers |
+| Machine Learning | Scikit-Learn |
+| Visualization | Matplotlib |
+| Additional Libraries | Emoji, psutil, tqdm |
+
+---
+
+# Installation
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/shanmukaa/Toxic_Comment_Detection.git
+cd Toxic_Comment_Detection
+```
+
+## Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Running the Project
+
+The repository contains two notebooks:
+
+| Notebook | Description |
+|------------|-------------|
+| phase-1.ipynb | Deep learning workflow, evaluation, and contextual testing |
+| phase2.ipynb | DistilBERT training, fine-tuning, evaluation, and error analysis |
+
+Run the notebooks in sequence after preparing the dataset.
+
+---
+
+# Repository Structure
+
+```text
+Toxic_Comment_Detection/
+│
+├── phase-1.ipynb
+├── phase2.ipynb
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# Trained Model Availability
+
+The fine-tuned DistilBERT model is not included in this repository because the saved model directory is approximately 1.5 GB.
+
+The model can be recreated by running the training pipeline provided in `phase2.ipynb`.
+
+---
+
+# Limitations
+
+- Toxicity is context-dependent.
+- Sarcasm and quotations remain challenging.
+- Dataset imbalance may affect predictions.
+- Contextual tests are qualitative rather than benchmark evaluations.
+- Phase 1 and Phase 2 use different test sets.
+
+These models are intended for research and experimentation. Human moderation should always be included in real-world content moderation systems.
+
+---
+
+# Acknowledgements
+
+- Google Civil Comments Dataset
+- Hugging Face DistilBERT
+- PyTorch Documentation
+- Hugging Face Transformers Documentation
+
+---
+
+## Repository
+
+**GitHub:**  
+https://github.com/shanmukaa/Toxic_Comment_Detection
