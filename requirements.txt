@@ -1,0 +1,12 @@
+numpy
+pandas
+pyarrow
+matplotlib
+scikit-learn
+emoji
+psutil
+torch
+transformers
+tqdm
+jupyter
+ipykernel
