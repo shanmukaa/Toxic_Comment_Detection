@@ -166,3 +166,98 @@ This subset was used for fine-tuning DistilBERT.
 - Best checkpoint selected using validation performance
 
 ---
+
+# Experimental Results
+
+## Phase 1 Results
+
+| Metric | ANN | CNN | LSTM | LSTM + Attention |
+|----------|---------|---------|---------|---------|
+| Accuracy | 0.9395 | 0.9449 | 0.9477 | 0.9449 |
+| Precision | 0.6177 | 0.6518 | 0.6738 | 0.6394 |
+| Recall | 0.6432 | 0.6723 | 0.6728 | 0.7177 |
+| F1 Score | 0.6302 | 0.6619 | 0.6733 | 0.6763 |
+| Macro F1 | 0.7986 | 0.8160 | 0.8224 | 0.8231 |
+| PR-AUC | 0.6756 | 0.7306 | 0.7483 | 0.7518 |
+| FPR | 0.0347 | 0.0313 | 0.0284 | 0.0353 |
+| FNR | 0.3568 | 0.3277 | 0.3272 | 0.2823 |
+
+### Observation
+
+The LSTM with Attention model achieved:
+
+- Highest recall
+- Highest F1-score
+- Highest Macro F1-score
+- Highest PR-AUC
+
+The standard LSTM achieved the lowest false positive rate.
+
+---
+
+## Phase 2 Results
+
+| Metric | Frozen DistilBERT | Fine-Tuned DistilBERT |
+|-----------|-------------|-------------|
+| Accuracy | 0.8876 | 0.9440 |
+| Precision | 0.3611 | 0.6498 |
+| Recall | 0.5282 | 0.6540 |
+| F1 Score | 0.4289 | 0.6519 |
+| Macro F1 | 0.6833 | 0.8108 |
+| PR-AUC | 0.4026 | 0.7050 |
+| FPR | 0.0812 | 0.0306 |
+| FNR | 0.4718 | 0.3460 |
+
+### Observation
+
+Fine-tuning DistilBERT significantly improved performance across all evaluation metrics compared with the frozen encoder approach.
+
+---
+
+# Phase 1 vs Phase 2
+
+### Best Deep Learning Model
+**LSTM with Attention**
+
+### Best Transformer Model
+**Fine-Tuned DistilBERT**
+
+Key observations:
+
+- LSTM with Attention achieved higher recall and PR-AUC.
+- Fine-Tuned DistilBERT achieved higher precision.
+- Fine-Tuned DistilBERT produced fewer false positives.
+
+> **Note:** The test sets used in Phase 1 and Phase 2 were not identical, so this comparison should be treated as indicative rather than strictly controlled.
+
+---
+
+# Contextual Testing and Error Analysis
+
+## Contextual Testing
+
+Model behaviour was evaluated using manually designed examples involving:
+
+- Negation
+- Quoted statements
+- Word reordering
+- Long-distance word relationships
+
+These tests were used to observe how predictions changed when context changed.
+
+## Error Analysis
+
+False positives and false negatives from the Fine-Tuned DistilBERT model were manually reviewed.
+
+Examples included:
+
+- Political criticism
+- Sarcasm
+- Quoted language
+- Identity-related discussions
+- Negation
+- Long comments
+
+This helped identify situations where contextual understanding remains challenging.
+
+---
